@@ -1,0 +1,520 @@
+'gelatina' -> infancia: es el nombre de una nota
+'gasolina' -> taller: es el nombre de una nota
+'hule' -> taller: es el nombre de una nota
+'caucho' -> taller: es el nombre de una nota
+'goma' -> taller: es el nombre de una nota
+'petroleo' -> taller: es el nombre de una nota
+'industrial' -> taller: ya es de metalico
+'plastico' -> plastico: es el nombre de una nota
+'vinilo' -> plastico: es el nombre de una nota
+'vinil' -> plastico: es el nombre de una nota
+'resistol' -> pegamento: es el nombre de una nota
+'mota' -> cannabis: es el nombre de una nota
+'marihuana' -> cannabis: es el nombre de una nota
+'cannabis' -> cannabis: es el nombre de una nota
+'hachis' -> cannabis: es el nombre de una nota
+'anis' -> anis: es el nombre de una nota
+'regaliz' -> anis: es el nombre de una nota
+'absenta' -> anis: es el nombre de una nota
+'ajenjo' -> anis: es el nombre de una nota
+'hinojo' -> anis: es el nombre de una nota
+'resina' -> resina: es el nombre de una nota
+'elemi' -> resina: es el nombre de una nota
+'ajo' -> guiso: es el nombre de una nota
+'tomate' -> guiso: es el nombre de una nota
+'apio' -> guiso: es el nombre de una nota
+'arcilla' -> arcilla: es el nombre de una nota
+'cola' -> refresco: es el nombre de una nota
+'ebano' -> color_negro: es el nombre de una nota
+'terciopelo' -> textil: es el nombre de una nota
+'seda' -> textil: es el nombre de una nota
+'satin' -> textil: es el nombre de una nota
+'lana' -> textil: es el nombre de una nota
+'tela' -> textil: es el nombre de una nota
+'lino' -> textil: es el nombre de una nota
+'agua' -> agua: es el nombre de una nota
+'acuatico' -> agua: es el nombre de una nota
+'rio' -> agua: es el nombre de una nota
+'cascada' -> agua: es el nombre de una nota
+'senorial' -> elegante: ya es de maduro
+'oro' -> lujoso: es el nombre de una nota
+'suavecito' -> suave: ya es de cremoso
+'sueno' -> relajante: ya es de fantasia
+'vapor' -> relajante: es el nombre de una nota
+'fresa' -> juvenil: ya es de fresa
+'clase' -> trabajo: ya es de elegante
+'dulces' -> dulce: es el nombre de una nota
+'almibar' -> dulce: es el nombre de una nota
+'jarabe' -> dulce: es el nombre de una nota
+'merengue' -> dulce: es el nombre de una nota
+'pastelito' -> dulce: es el nombre de una nota
+'mermelada' -> dulce: es el nombre de una nota
+'jalea' -> dulce: es el nombre de una nota
+'algodon' -> dulce: es el nombre de una nota
+'piloncillo' -> dulce: es el nombre de una nota
+'glaseado' -> dulce: es el nombre de una nota
+'betun' -> dulce: es el nombre de una nota
+'campari' -> amargo: es el nombre de una nota
+'vermut' -> amargo: es el nombre de una nota
+'amaro' -> amargo: es el nombre de una nota
+'tamarindo' -> acido: es el nombre de una nota
+'yodo' -> salado: es el nombre de una nota
+'curry' -> especiado: es el nombre de una nota
+'comino' -> especiado: es el nombre de una nota
+'paprika' -> especiado: es el nombre de una nota
+'chile' -> especiado: es el nombre de una nota
+'yogur' -> cremoso: es el nombre de una nota
+'yogurt' -> cremoso: es el nombre de una nota
+'natilla' -> cremoso: es el nombre de una nota
+'budin' -> cremoso: es el nombre de una nota
+'pudin' -> cremoso: es el nombre de una nota
+'batido' -> cremoso: es el nombre de una nota
+'malteada' -> cremoso: es el nombre de una nota
+'cenizas' -> ahumado: es el nombre de una nota
+'ceniza' -> ahumado: es el nombre de una nota
+'asado' -> ahumado: es el nombre de una nota
+'barbacoa' -> ahumado: es el nombre de una nota
+'bbq' -> ahumado: es el nombre de una nota
+'lena' -> ahumado: ya es de amaderado
+'girasol' -> floral: es el nombre de una nota
+'tulipan' -> floral: es el nombre de una nota
+'orquidea' -> floral: es el nombre de una nota
+'hortensia' -> floral: es el nombre de una nota
+'amapola' -> floral: es el nombre de una nota
+'dalia' -> floral: es el nombre de una nota
+'clavel' -> floral: es el nombre de una nota
+'narciso' -> floral: es el nombre de una nota
+'crisantemo' -> floral: es el nombre de una nota
+'cempasuchil' -> floral: es el nombre de una nota
+'azalea' -> floral: es el nombre de una nota
+'camelia' -> floral: es el nombre de una nota
+'begonia' -> floral: es el nombre de una nota
+'petunia' -> floral: es el nombre de una nota
+'gladiola' -> floral: es el nombre de una nota
+'alcatraz' -> floral: es el nombre de una nota
+'lechuga' -> verde: es el nombre de una nota
+'savia' -> verde: es el nombre de una nota
+'pelaje' -> animal: es el nombre de una nota
+'establo' -> animal: ya es de campo
+'cobre' -> metalico: es el nombre de una nota
+'plata' -> metalico: es el nombre de una nota
+'guijarros' -> mineral: es el nombre de una nota
+'marmol' -> mineral: es el nombre de una nota
+'ostras' -> mar: es el nombre de una nota
+'nevada' -> montana: ya es de invierno
+'hongos' -> bosque: es el nombre de una nota
+'helecho' -> bosque: es el nombre de una nota
+'corteza' -> bosque: es el nombre de una nota
+'raices' -> tierra: es el nombre de una nota
+'jardineria' -> jardin: ya es de tierra
+'rosal' -> jardin: ya es de rosa
+'trigo' -> campo: es el nombre de una nota
+'maiz' -> campo: es el nombre de una nota
+'cactus' -> desierto: es el nombre de una nota
+'nopal' -> desierto: es el nombre de una nota
+'agave' -> desierto: es el nombre de una nota
+'narguile' -> desierto: es el nombre de una nota
+'shisha' -> desierto: es el nombre de una nota
+'hookah' -> desierto: es el nombre de una nota
+'bakhoor' -> desierto: es el nombre de una nota
+'hibisco' -> tropical: es el nombre de una nota
+'hibiscus' -> tropical: es el nombre de una nota
+'hojaldre' -> panaderia: es el nombre de una nota
+'croissant' -> panaderia: es el nombre de una nota
+'cuernito' -> panaderia: es el nombre de una nota
+'cupcake' -> panaderia: es el nombre de una nota
+'dona' -> panaderia: es el nombre de una nota
+'donut' -> panaderia: es el nombre de una nota
+'harina' -> panaderia: es el nombre de una nota
+'levadura' -> panaderia: es el nombre de una nota
+'waffle' -> panaderia: es el nombre de una nota
+'cappuccino' -> cafeteria: es el nombre de una nota
+'macchiato' -> cafeteria: es el nombre de una nota
+'sake' -> bar: es el nombre de una nota
+'plumas' -> biblioteca: es el nombre de una nota
+'pergamino' -> biblioteca: es el nombre de una nota
+'bronceador' -> verano: ya es de playa
+'nochebuena' -> invierno: ya es de floral
+'calabaza' -> otono: es el nombre de una nota
+'castanas' -> otono: es el nombre de una nota
+'castana' -> otono: es el nombre de una nota
+'quinceanera' -> fiesta: ya es de juvenil
+'tejido' -> abuela: es el nombre de una nota
+'viejito' -> abuelo: ya es de maduro
+'espresso' -> cafe: ya es de cafeteria
+'pinos' -> pino: ya es de bosque
+'pinar' -> pino: ya es de bosque
+'epoca dorada' -> nostalgia: contiene 'dorada', que es de color_dorado
+'recordar con carino' -> nostalgia: contiene 'carino', que es de romantico
+'corazon roto' -> tristeza: contiene 'corazon', que es de romantico
+'sombrio y triste' -> tristeza: contiene 'sombrio', que es de misterioso
+'dia gris' -> tristeza: contiene 'dia', que es de dia
+'melancolico y lluvioso' -> tristeza: contiene 'melancolico', que es de nostalgia
+'salvaje y libre' -> rebelde: contiene 'salvaje', que es de animal
+'heavy metal' -> rebelde: contiene 'metal', que es de metalico
+'puro y limpio' -> inocente: contiene 'limpio', que es de limpio
+'dulzura infantil' -> inocente: contiene 'dulzura', que es de dulce
+'delicada flor' -> inocente: contiene 'flor', que es de floral
+'angelical y suave' -> inocente: contiene 'suave', que es de suave
+'jardin de ninos' -> infancia: contiene 'jardin', que es de jardin
+'parque de diversiones' -> infancia: contiene 'parque', que es de jardin
+'cumpleanos infantil' -> infancia: contiene 'cumpleanos', que es de fiesta
+'fiesta infantil' -> infancia: contiene 'fiesta', que es de fiesta
+'gomitas de colores' -> infancia: contiene 'gomitas', que es de algodon_azucar
+'paleta de caramelo' -> infancia: contiene 'paleta', que es de algodon_azucar
+'campamento de aventura' -> libertad: contiene 'campamento', que es de bosque
+'sueno de nina' -> fantasia: contiene 'nina', que es de infancia
+'magico y dulce' -> fantasia: contiene 'magico', que es de misterioso
+'nubes de azucar' -> fantasia: contiene 'nubes', que es de inocente
+'castillo de princesa' -> fantasia: contiene 'castillo', que es de misterioso
+'aceite de motor' -> taller: es el nombre de una nota
+'disco de vinilo' -> plastico: contiene 'disco', que es de fiesta
+'disco de vinil' -> plastico: contiene 'disco', que es de fiesta
+'globo de hule' -> plastico: contiene 'globo', que es de infancia
+'calor de plancha' -> planchado: contiene 'calor', que es de verano
+'hierro caliente' -> planchado: contiene 'hierro', que es de metalico
+'sabana planchada' -> planchado: contiene 'sabana', que es de limpio
+'barniz fresco' -> pegamento: contiene 'fresco', que es de fresco
+'pintura fresca' -> pegamento: contiene 'fresca', que es de fresco
+'brocha de pintor' -> pegamento: contiene 'brocha', que es de polvoso
+'mota verde' -> cannabis: contiene 'verde', que es de verde
+'hierba mala' -> cannabis: contiene 'hierba', que es de herbal
+'fumar mota' -> cannabis: contiene 'fumar', que es de tabaco
+'yerba mala' -> cannabis: contiene 'yerba', que es de herbal
+'licor de anis' -> anis: contiene 'licor', que es de bar
+'dulce de regaliz' -> anis: contiene 'dulce', que es de dulce
+'caramelo de anis' -> anis: contiene 'caramelo', que es de caramelo
+'pegajoso de pino' -> resina: contiene 'pegajoso', que es de pegamento
+'savia de pino' -> resina: contiene 'pino', que es de pino
+'ambar fosil' -> resina: contiene 'ambar', que es de ambar
+'copal fresco' -> resina: contiene 'copal', que es de incienso
+'resina fresca' -> resina: contiene 'fresca', que es de fresco
+'salado culinario' -> guiso: contiene 'salado', que es de salado
+'comida de la abuela' -> guiso: contiene 'abuela', que es de abuela
+'cena caliente' -> guiso: contiene 'caliente', que es de calido
+'mole poblano' -> guiso: contiene 'mole', que es de chocolate
+'olla de barro' -> arcilla: contiene 'olla', que es de guiso
+'barro cocido' -> arcilla: contiene 'barro', que es de tierra
+'taller de ceramica' -> arcilla: contiene 'taller', que es de taller
+'burbujas de refresco' -> refresco: contiene 'burbujas', que es de relajante
+'agua mineral' -> refresco: contiene 'mineral', que es de mineral
+'refresco frio' -> refresco: contiene 'frio', que es de frio
+'chispa de refresco' -> refresco: contiene 'chispa', que es de alegre
+'coca cola' -> refresco: es el nombre de una nota
+'coca-cola' -> refresco: es el nombre de una nota
+'refresco de cola' -> refresco: es el nombre de una nota
+'agua con gas' -> refresco: es el nombre de una nota
+'medicinal fuerte' -> hospital: contiene 'medicinal', que es de herbal
+'esteril y limpio' -> hospital: contiene 'limpio', que es de limpio
+'mentol medicinal' -> hospital: contiene 'mentol', que es de menta
+'club de jazz' -> jazz: contiene 'club', que es de noche
+'bar de jazz' -> jazz: contiene 'bar', que es de bar
+'musica en vivo' -> jazz: contiene 'musica', que es de fiesta
+'piano bar' -> jazz: contiene 'bar', que es de bar
+'bohemia nocturna' -> jazz: contiene 'nocturna', que es de noche
+'bohemio nocturno' -> jazz: contiene 'bohemio', que es de pachuli
+'club nocturno de jazz' -> jazz: contiene 'club', que es de noche
+'noche de jazz' -> jazz: contiene 'noche', que es de noche
+'tocadiscos de jazz' -> jazz: contiene 'tocadiscos', que es de nostalgia
+'hogar de lena' -> chimenea: contiene 'hogar', que es de calido
+'fuego de lena' -> chimenea: contiene 'fuego', que es de ahumado
+'al calor del fuego' -> chimenea: contiene 'calor', que es de verano
+'lena crepitando' -> chimenea: contiene 'lena', que es de amaderado
+'cabana en invierno' -> chimenea: contiene 'cabana', que es de bosque
+'manta junto al fuego' -> chimenea: contiene 'manta', que es de calido
+'fuego lento' -> chimenea: contiene 'fuego', que es de ahumado
+'calor de hoguera' -> chimenea: contiene 'calor', que es de verano
+'lena y manta' -> chimenea: contiene 'lena', que es de amaderado
+'alpes con chimenea' -> chimenea: contiene 'alpes', que es de montana
+'cabana de madera' -> chimenea: contiene 'cabana', que es de bosque
+'domingo por la manana' -> domingo: contiene 'manana', que es de dia
+'desayuno en la cama' -> domingo: contiene 'desayuno', que es de dia
+'dia libre' -> domingo: contiene 'dia', que es de dia
+'dia de descanso' -> domingo: contiene 'dia', que es de dia
+'domingo tranquilo' -> domingo: contiene 'tranquilo', que es de relajante
+'dia de flojera' -> domingo: contiene 'dia', que es de dia
+'sabado por la manana' -> domingo: contiene 'manana', que es de dia
+'despertar tarde' -> domingo: contiene 'despertar', que es de energetico
+'dia en casa' -> domingo: contiene 'dia', que es de dia
+'dia de pijama' -> domingo: contiene 'dia', que es de dia
+'cobija suave' -> domingo: contiene 'cobija', que es de calido
+'azul marino' -> color_azul: contiene 'marino', que es de mar
+'azul cielo' -> color_azul: contiene 'cielo', que es de inocente
+'azul oceano' -> color_azul: contiene 'oceano', que es de mar
+'mar azul' -> color_azul: contiene 'mar', que es de mar
+'cielo despejado azul' -> color_azul: contiene 'cielo', que es de inocente
+'color vino' -> color_rojo: contiene 'vino', que es de licor
+'rojo intenso' -> color_rojo: contiene 'intenso', que es de intenso
+'cereza roja' -> color_rojo: contiene 'cereza', que es de cereza
+'rosa roja' -> color_rojo: contiene 'rosa', que es de rosa
+'oscuridad total' -> color_negro: contiene 'oscuridad', que es de noche
+'traje negro' -> color_negro: contiene 'traje', que es de elegante
+'vestido negro elegante' -> color_negro: contiene 'elegante', que es de elegante
+'pantera negra' -> color_negro: contiene 'pantera', que es de animal
+'noche negra' -> color_negro: contiene 'noche', que es de noche
+'sabanas blancas' -> color_blanco: contiene 'sabanas', que es de limpio
+'dorado claro' -> color_amarillo: contiene 'dorado', que es de color_dorado
+'sol amarillo' -> color_amarillo: contiene 'sol', que es de verano
+'limon amarillo' -> color_amarillo: contiene 'limon', que es de limon
+'banana amarilla' -> color_amarillo: contiene 'banana', que es de frutas_tropicales
+'miel dorada' -> color_dorado: contiene 'miel', que es de miel
+'arena dorada' -> color_dorado: contiene 'arena', que es de playa
+'luna plateada' -> color_plateado: contiene 'luna', que es de noche
+'acero inoxidable' -> color_plateado: contiene 'acero', que es de metalico
+'metal pulido' -> color_plateado: contiene 'metal', que es de metalico
+'espejo plateado' -> color_plateado: contiene 'espejo', que es de cristal
+'algodonoso de tela' -> textil: contiene 'algodonoso', que es de suave
+'suave como la seda' -> textil: contiene 'suave', que es de suave
+'tacto suave' -> textil: contiene 'suave', que es de suave
+'textura suave' -> textil: contiene 'suave', que es de suave
+'ropa suave' -> textil: contiene 'suave', que es de suave
+'bufanda de lana' -> textil: contiene 'bufanda', que es de invierno
+'pijama de seda' -> textil: contiene 'pijama', que es de domingo
+'copa de cristal' -> cristal: contiene 'copa', que es de bar
+'cristalino y frio' -> cristal: contiene 'cristalino', que es de fresco
+'lluvia de agua' -> agua: contiene 'lluvia', que es de lluvia
+'gotas de agua' -> agua: contiene 'gotas', que es de lluvia
+'agua limpia' -> agua: contiene 'limpia', que es de limpio
+'agua fria' -> agua: contiene 'fria', que es de frio
+'bano de agua' -> agua: contiene 'bano', que es de limpio
+'nadar en el rio' -> agua: contiene 'nadar', que es de energetico
+'fuente de agua' -> agua: contiene 'fuente', que es de jardin
+'dulce y tierno' -> romantico: contiene 'dulce', que es de dulce
+'te amo' -> romantico: contiene 'te', que es de te
+'ramo de rosas' -> romantico: contiene 'ramo', que es de floral
+'vestido de noche' -> elegante: contiene 'noche', que es de noche
+'alfombra roja' -> elegante: contiene 'roja', que es de color_rojo
+'limpieza fresca' -> fresco: contiene 'limpieza', que es de limpio
+'mañana fresca' -> fresco: contiene 'manana', que es de dia
+'rocio de la manana' -> fresco: contiene 'manana', que es de dia
+'ligero y fresco' -> fresco: contiene 'ligero', que es de suave
+'agua fresca' -> fresco: es el nombre de una nota
+'jabon de barra' -> limpio: contiene 'barra', que es de bar
+'que dure todo el dia' -> intenso: contiene 'dia', que es de dia
+'segunda piel' -> suave: contiene 'piel', que es de cuero
+'como piel' -> suave: contiene 'piel', que es de cuero
+'piel con piel' -> suave: contiene 'piel', que es de cuero
+'poco intenso' -> suave: contiene 'intenso', que es de intenso
+'tranquilo y suave' -> suave: contiene 'tranquilo', que es de relajante
+'dia de brujas' -> misterioso: contiene 'dia', que es de dia
+'ritual oscuro' -> misterioso: contiene 'ritual', que es de templo
+'noche oscura' -> misterioso: contiene 'noche', que es de noche
+'yoga intenso' -> energetico: contiene 'yoga', que es de relajante
+'bano de burbujas' -> relajante: contiene 'bano', que es de limpio
+'clasico y serio' -> maduro: contiene 'clasico', que es de elegante
+'caballero maduro' -> maduro: contiene 'caballero', que es de masculino
+'dia laboral' -> trabajo: contiene 'dia', que es de dia
+'dulce de feria' -> dulce: contiene 'feria', que es de infancia
+'caramelo derretido' -> dulce: contiene 'caramelo', que es de caramelo
+'azucar morena' -> dulce: es el nombre de una nota
+'cacao amargo' -> amargo: contiene 'cacao', que es de chocolate
+'cafe amargo' -> amargo: contiene 'cafe', que es de cafe
+'agua tonica' -> amargo: es el nombre de una nota
+'verde acido' -> acido: contiene 'verde', que es de verde
+'limon exprimido' -> acido: contiene 'limon', que es de limon
+'sal marina' -> salado: es el nombre de una nota
+'chile en polvo' -> especiado: contiene 'polvo', que es de polvoso
+'picante suave' -> especiado: contiene 'suave', que es de suave
+'pimienta y especias' -> especiado: contiene 'pimienta', que es de pimienta
+'especias calidas' -> especiado: contiene 'calidas', que es de calido
+'flan cremoso' -> cremoso: contiene 'flan', que es de caramelo
+'crema suave' -> cremoso: contiene 'suave', que es de suave
+'leche tibia' -> cremoso: contiene 'tibia', que es de calido
+'fruta fresca' -> afrutado: contiene 'fresca', que es de fresco
+'ensalada de frutas' -> afrutado: contiene 'ensalada', que es de verde
+'huerto de frutas' -> afrutado: contiene 'huerto', que es de tierra
+'fruta madura' -> afrutado: contiene 'madura', que es de maduro
+'agua fresca de limon' -> citrico: contiene 'fresca', que es de fresco
+'citricos frescos' -> citrico: contiene 'frescos', que es de fresco
+'jugo de limon' -> citrico: contiene 'jugo', que es de afrutado
+'citrus fresco' -> citrico: contiene 'fresco', que es de fresco
+'madera quemada' -> ahumado: contiene 'madera', que es de amaderado
+'papel quemado' -> ahumado: contiene 'papel', que es de biblioteca
+'cigarro apagado' -> ahumado: contiene 'cigarro', que es de tabaco
+'campamento nocturno' -> ahumado: contiene 'campamento', que es de bosque
+'carne asada' -> ahumado: es el nombre de una nota
+'campo de flores' -> floral: contiene 'campo', que es de campo
+'flores frescas' -> floral: contiene 'frescas', que es de fresco
+'jardin de flores' -> floral: contiene 'jardin', que es de jardin
+'madera seca' -> amaderado: es el nombre de una nota
+'pasto cortado' -> verde: contiene 'cortado', que es de cafeteria
+'recien cortado' -> verde: contiene 'cortado', que es de cafeteria
+'hojas verdes' -> verde: es el nombre de una nota
+'te de hierbas' -> herbal: contiene 'te', que es de te
+'hierbas frescas' -> herbal: contiene 'frescas', que es de fresco
+'jardin de hierbas' -> herbal: contiene 'jardin', que es de jardin
+'romero fresco' -> herbal: contiene 'fresco', que es de fresco
+'huerto de hierbas' -> herbal: contiene 'huerto', que es de tierra
+'tocador antiguo' -> polvoso: contiene 'antiguo', que es de abuela
+'polvo de arroz' -> polvoso: es el nombre de una nota
+'bestia salvaje' -> animal: contiene 'bestia', que es de intenso
+'piel de animal' -> animal: contiene 'piel', que es de cuero
+'cuero crudo' -> animal: contiene 'cuero', que es de cuero
+'almizcle animal' -> animal: contiene 'almizcle', que es de almizcle
+'piel desnuda' -> animal: contiene 'piel', que es de cuero
+'piel tibia' -> animal: contiene 'piel', que es de cuero
+'navaja metalica' -> metalico: contiene 'navaja', que es de abuelo
+'sal de roca' -> mineral: contiene 'sal', que es de salado
+'piedra caliente' -> mineral: contiene 'caliente', que es de calido
+'cueva humeda' -> mineral: contiene 'cueva', que es de tierra
+'cristal de roca' -> mineral: contiene 'cristal', que es de cristal
+'orilla del mar' -> playa: contiene 'mar', que es de mar
+'sal y arena' -> playa: contiene 'sal', que es de salado
+'toalla de playa' -> playa: contiene 'toalla', que es de limpio
+'conchas de mar' -> playa: contiene 'mar', que es de mar
+'puerto vallarta' -> playa: contiene 'puerto', que es de mar
+'mar y arena' -> playa: contiene 'mar', que es de mar
+'traje de bano' -> playa: contiene 'traje', que es de elegante
+'crema solar' -> playa: contiene 'crema', que es de cremoso
+'vacaciones en la playa' -> playa: contiene 'vacaciones', que es de verano
+'protector solar' -> playa: es el nombre de una nota
+'agua salada' -> mar: contiene 'salada', que es de salado
+'salitre marino' -> mar: contiene 'salitre', que es de salado
+'yate de vela' -> mar: contiene 'yate', que es de lujoso
+'agua de mar' -> mar: es el nombre de una nota
+'tronco caido' -> bosque: contiene 'tronco', que es de amaderado
+'hojas caidas' -> bosque: contiene 'hojas', que es de verde
+'selva fria' -> bosque: contiene 'selva', que es de tropical
+'tierra de jardin' -> tierra: contiene 'jardin', que es de jardin
+'tierra negra' -> tierra: contiene 'negra', que es de color_negro
+'jardin botanico' -> jardin: contiene 'botanico', que es de herbal
+'jardin secreto' -> jardin: contiene 'secreto', que es de misterioso
+'jardin de rosas' -> jardin: contiene 'rosas', que es de rosa
+'invernadero de flores' -> jardin: contiene 'flores', que es de floral
+'casita de campo' -> campo: contiene 'casita', que es de calido
+'arena del desierto' -> desierto: contiene 'arena', que es de playa
+'noche arabe' -> desierto: contiene 'noche', que es de noche
+'vida nocturna' -> ciudad: contiene 'nocturna', que es de noche
+'lluvia en la ciudad' -> ciudad: contiene 'lluvia', que es de lluvia
+'trafico pesado' -> ciudad: contiene 'pesado', que es de intenso
+'flor tropical' -> tropical: contiene 'flor', que es de floral
+'fruta tropical' -> tropical: contiene 'fruta', que es de afrutado
+'hot cakes' -> panaderia: contiene 'hot', que es de sexy
+'pan tostado' -> panaderia: contiene 'tostado', que es de cafeteria
+'pan caliente' -> panaderia: contiene 'caliente', que es de calido
+'cafe de especialidad' -> cafeteria: contiene 'cafe', que es de cafe
+'taza de cafe' -> cafeteria: contiene 'cafe', que es de cafe
+'cafe recien hecho' -> cafeteria: contiene 'cafe', que es de cafe
+'cafe recien molido' -> cafeteria: contiene 'cafe', que es de cafe
+'cafe de la manana' -> cafeteria: contiene 'cafe', que es de cafe
+'cafe con leche' -> cafeteria: contiene 'cafe', que es de cafe
+'cafe americano' -> cafeteria: contiene 'cafe', que es de cafe
+'cafe negro' -> cafeteria: contiene 'cafe', que es de cafe
+'cafe de olla caliente' -> cafeteria: contiene 'cafe', que es de cafe
+'after office' -> bar: contiene 'after', que es de noche
+'noche de tragos' -> bar: contiene 'noche', que es de noche
+'ron con cola' -> bar: contiene 'ron', que es de licor
+'misa de domingo' -> templo: contiene 'domingo', que es de domingo
+'hoja de libro' -> biblioteca: contiene 'hoja', que es de verde
+'traje de bano de verano' -> verano: contiene 'traje', que es de elegante
+'tarde de verano' -> verano: contiene 'tarde', que es de atardecer
+'sandia fresca' -> verano: contiene 'fresca', que es de fresco
+'helado de verano' -> verano: contiene 'helado', que es de frio
+'paleta helada' -> verano: contiene 'paleta', que es de algodon_azucar
+'limonada helada' -> verano: contiene 'limonada', que es de citrico
+'alberca con cloro' -> verano: contiene 'cloro', que es de limpio
+'abrigo grueso' -> invierno: contiene 'abrigo', que es de calido
+'chocolate caliente invernal' -> invierno: contiene 'chocolate', que es de chocolate
+'pino de navidad' -> invierno: contiene 'pino', que es de pino
+'papa noel' -> invierno: contiene 'papa', que es de abuelo
+'noche buena' -> invierno: contiene 'noche', que es de noche
+'ponche de frutas' -> invierno: contiene 'frutas', que es de afrutado
+'cabana nevada' -> invierno: contiene 'cabana', que es de bosque
+'invernal frio' -> invierno: contiene 'invernal', que es de frio
+'diciembre frio' -> invierno: contiene 'frio', que es de frio
+'nieve en la ventana' -> invierno: contiene 'ventana', que es de cristal
+'flores de primavera' -> primavera: contiene 'flores', que es de floral
+'dia de primavera' -> primavera: contiene 'dia', que es de dia
+'cerezo en flor' -> primavera: contiene 'flor', que es de floral
+'capullos nuevos' -> primavera: contiene 'capullos', que es de floral
+'abril florido' -> primavera: contiene 'florido', que es de floral
+'mayo florido' -> primavera: contiene 'florido', que es de floral
+'mañana de primavera' -> primavera: contiene 'manana', que es de dia
+'parque en primavera' -> primavera: contiene 'parque', que es de jardin
+'hojas caidas' -> otono: contiene 'hojas', que es de verde
+'otono frio' -> otono: contiene 'frio', que es de frio
+'tarde de otono' -> otono: contiene 'tarde', que es de atardecer
+'cosecha de otono' -> otono: contiene 'cosecha', que es de campo
+'nueces de otono' -> otono: contiene 'nueces', que es de almendra
+'leña de otono' -> otono: contiene 'lena', que es de amaderado
+'lluvia de otono' -> otono: contiene 'lluvia', que es de lluvia
+'hojas amarillas' -> otono: contiene 'hojas', que es de verde
+'hojas naranjas' -> otono: contiene 'hojas', que es de verde
+'caer de las hojas' -> otono: contiene 'hojas', que es de verde
+'manzanas asadas' -> otono: contiene 'manzanas', que es de manzana
+'cafe de otono' -> otono: contiene 'cafe', que es de cafe
+'pay de calabaza' -> otono: contiene 'pay', que es de panaderia
+'bar de noche' -> noche: contiene 'bar', que es de bar
+'fiesta nocturna' -> noche: contiene 'fiesta', que es de fiesta
+'cita nocturna' -> noche: contiene 'cita', que es de romantico
+'salir de fiesta' -> noche: contiene 'fiesta', que es de fiesta
+'cielo estrellado' -> noche: contiene 'cielo', que es de inocente
+'cielo nocturno' -> noche: contiene 'cielo', que es de inocente
+'tarde noche' -> noche: contiene 'tarde', que es de atardecer
+'noche de verano' -> noche: contiene 'verano', que es de verano
+'noche de invierno' -> noche: contiene 'invierno', que es de invierno
+'rayos de sol' -> dia: contiene 'sol', que es de verano
+'cielo azul' -> dia: contiene 'cielo', que es de inocente
+'amanecer fresco' -> dia: contiene 'fresco', que es de fresco
+'dia soleado' -> dia: contiene 'soleado', que es de verano
+'dia despejado' -> dia: contiene 'despejado', que es de fresco
+'a pleno sol' -> dia: contiene 'sol', que es de verano
+'mediodia soleado' -> dia: contiene 'soleado', que es de verano
+'al despertar' -> dia: contiene 'despertar', que es de energetico
+'despertar tranquilo' -> dia: contiene 'despertar', que es de energetico
+'hora dorada' -> atardecer: contiene 'dorada', que es de color_dorado
+'cielo naranja' -> atardecer: contiene 'cielo', que es de inocente
+'tarde de verano' -> atardecer: contiene 'verano', que es de verano
+'dorado atardecer' -> atardecer: contiene 'dorado', que es de color_dorado
+'sol poniente' -> atardecer: contiene 'sol', que es de verano
+'la hora azul' -> atardecer: contiene 'azul', que es de color_azul
+'sol bajo' -> atardecer: contiene 'sol', que es de verano
+'puesta del sol' -> atardecer: contiene 'sol', que es de verano
+'tarde dorada' -> atardecer: contiene 'dorada', que es de color_dorado
+'cumpleanos feliz' -> fiesta: contiene 'feliz', que es de alegre
+'pastel de cumpleanos' -> fiesta: contiene 'pastel', que es de panaderia
+'fiesta de gala' -> fiesta: contiene 'gala', que es de elegante
+'reunion de amigos' -> fiesta: contiene 'reunion', que es de trabajo
+'noche de fiesta' -> fiesta: contiene 'noche', que es de noche
+'luna de miel' -> boda: contiene 'luna', que es de noche
+'ramo de novia' -> boda: contiene 'ramo', que es de floral
+'dama de honor' -> boda: contiene 'dama', que es de femenino
+'boda en la playa' -> boda: contiene 'playa', que es de playa
+'boda de dia' -> boda: contiene 'dia', que es de dia
+'novios felices' -> boda: contiene 'novios', que es de romantico
+'cocina de la abuela' -> abuela: contiene 'cocina', que es de guiso
+'casa de campo de la abuela' -> abuela: contiene 'campo', que es de campo
+'caballero antiguo' -> abuelo: contiene 'caballero', que es de masculino
+'brocha de afeitar' -> abuelo: contiene 'brocha', que es de polvoso
+'taller del abuelo' -> abuelo: contiene 'taller', que es de taller
+'caballero clasico' -> abuelo: contiene 'caballero', que es de masculino
+'caballero de la vieja escuela' -> abuelo: contiene 'caballero', que es de masculino
+'bebe recien banado' -> bebe: contiene 'banado', que es de limpio
+'cobijita de bebe' -> bebe: contiene 'cobijita', que es de calido
+'ninos pequenos' -> bebe: contiene 'ninos', que es de infancia
+'talco de bebe' -> bebe: contiene 'talco', que es de polvoso
+'piel de bebe' -> bebe: contiene 'piel', que es de cuero
+'dia de las madres' -> mama: contiene 'dia', que es de dia
+'carino maternal' -> mama: contiene 'carino', que es de romantico
+'mama cocinando' -> mama: contiene 'cocinando', que es de guiso
+'senora elegante' -> mama: contiene 'senora', que es de femenino
+'mama joven' -> mama: contiene 'joven', que es de juvenil
+'para chicos' -> masculino: contiene 'chicos', que es de juvenil
+'para mi esposo' -> masculino: contiene 'esposo', que es de boda
+'para mi papa' -> masculino: contiene 'papa', que es de abuelo
+'para mi novia' -> femenino: contiene 'novia', que es de boda
+'para mi esposa' -> femenino: contiene 'esposa', que es de boda
+'para mi mama' -> femenino: contiene 'mama', que es de mama
+'madera de sandalo' -> sandalo: contiene 'madera', que es de amaderado
+'sandalo cremoso' -> sandalo: contiene 'cremoso', que es de cremoso
+'sandalo suave' -> sandalo: contiene 'suave', que es de suave
+'cuero negro' -> cuero: contiene 'negro', que es de color_negro
+'pipa de tabaco' -> tabaco: contiene 'pipa', que es de abuelo
+'humo de tabaco' -> tabaco: contiene 'humo', que es de ahumado
+'hoja de tabaco' -> tabaco: contiene 'hoja', que es de verde
+'tabaco dulce' -> tabaco: contiene 'dulce', que es de dulce
+'cafe de olla' -> cafe: contiene 'olla', que es de guiso
+'cafe tostado' -> cafe: contiene 'tostado', que es de cafeteria
+'arbol de navidad natural' -> pino: contiene 'arbol', que es de bosque
+'mentol suave' -> eucalipto: contiene 'mentol', que es de menta
+'balsamo tigre' -> eucalipto: contiene 'tigre', que es de animal
