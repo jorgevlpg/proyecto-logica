@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+__pycache__/
+*.pyc
+web/publico_estatico/nariz_diccionario.py
+web/publico_estatico/recomendador.py
+web/publico_estatico/diccionario.json
