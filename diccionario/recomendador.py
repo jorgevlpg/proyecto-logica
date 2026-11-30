@@ -123,7 +123,7 @@ class Recomendador:
             res["mensaje"] = ("Entendí muy poco de lo que escribiste. Prueba con palabras como playa, bosque, dulce, "
                               "noche, fresco, vainilla… o describe un recuerdo con más detalle.")
         limite_votos = self.min_votos if min_votos is None else min_votos
-        candidatos, conceptos, orden = self._evaluar(r, limite_votos, para)
+        candidatos, conceptos, orden = self._evaluar(r, limite_votos, para, por="afinidad")
         suma_pesos = sum(positivos.values())
         res["elegibles"] = len(candidatos)
         if not candidatos:
@@ -152,7 +152,7 @@ class Recomendador:
         return res
 
 
-    def _evaluar(self, r, limite_votos, para=None):
+    def _evaluar(self, r, limite_votos, para=None, por="puntaje"):
         """Puntúa todos los perfumes elegibles. Devuelve (candidatos ordenados, datos de conceptos, orden de conceptos)."""
         positivos = dict(r["pesos"])
         conceptos = {c: self._preparar(dict(r["datos"][c])) for c in positivos}
@@ -160,7 +160,7 @@ class Recomendador:
         prohibidas = set(r["prohibidas"])
         orden = sorted(positivos, key=lambda c: -positivos[c])
         suma_pesos = sum(positivos.values())
-        candidatos = []                                   # (puntaje, perfume, ajustes, cobertura)
+        candidatos, afin = [], {}                         # (puntaje, perfume, ajustes, cobertura); afinidad por id
         permitidos = PARA_QUIEN.get(para)                 # filtro de "para quién busca"
         for p in self.perfumes:
             if p.votos < limite_votos:
@@ -180,8 +180,8 @@ class Recomendador:
             cobertura = sum(positivos[c] for c in ajustes if ajustes[c] >= TAU) / suma_pesos
             if media <= 0:
                 continue
-            candidatos.append((media * (cobertura ** self.cob_exp) * self._calidad(p) * penal, p, ajustes, cobertura))
-        candidatos.sort(key=lambda x: (-x[0], -x[1].votos))
+            afin[p.id] = media * penal; candidatos.append((media * (cobertura ** self.cob_exp) * self._calidad(p) * penal, p, ajustes, cobertura))
+        candidatos.sort(key=(lambda x: (-afin[x[1].id], -x[0])) if por == "afinidad" else (lambda x: (-x[0], -x[1].votos)))
         return candidatos, conceptos, orden
 
     def ranking(self, texto, min_votos=None):
