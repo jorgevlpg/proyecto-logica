@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { interpretar, type Entendido, type Para } from "../lib/api";
 import { lujo, suave } from "../lib/movimiento";
 import { Palabras } from "../lib/util";
+import { publicar } from "../lib/vivo";
 
 const PLACEHOLDER = "playa, sexy, piña y atardecer…";
 const SUGERENCIAS = [
@@ -59,10 +60,10 @@ export default function Hero({ enviar, ocupado, valorRef, para, setPara }:
 
   // chips en vivo (diccionario)
   useEffect(() => {
-    if (!texto.trim()) { setVivas({ entendido: [], no: [] }); return; }
+    if (!texto.trim()) { setVivas({ entendido: [], no: [] }); publicar({ texto: "", entendido: [], no: [], avisos: [] }); return; }
     const ctl = new AbortController();
     const t = setTimeout(() => {
-      interpretar(texto, ctl.signal).then((r) => setVivas({ entendido: r.entendido, no: r.no_reconocidas })).catch(() => {});
+      interpretar(texto, ctl.signal).then((r) => { setVivas({ entendido: r.entendido, no: r.no_reconocidas }); publicar({ texto, entendido: r.entendido, no: r.no_reconocidas, avisos: r.avisos }); }).catch(() => {});
     }, 300);
     return () => { clearTimeout(t); ctl.abort(); };
   }, [texto]);
