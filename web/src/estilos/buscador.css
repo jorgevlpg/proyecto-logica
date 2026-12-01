@@ -1,0 +1,40 @@
+/* ---------- Buscar una fragancia ---------- */
+.bp { position: fixed; inset: 0; z-index: 210; overflow-y: auto; overscroll-behavior: contain; background: var(--marfil); }
+.bp-cab {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+  padding-top: 22px; padding-bottom: 16px; background: linear-gradient(var(--marfil) 72%, rgba(251, 248, 243, 0));
+}
+.bp-cerrar { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: transparent; color: var(--topo); }
+.bp-cerrar:hover { color: var(--vino); }
+.bp-cuerpo { padding-bottom: 140px; }
+.bp-titulo { margin-top: 20px; font-size: clamp(34px, 6vw, 58px); font-weight: 300; line-height: 1.05; }
+.bp-sub { margin-top: 10px; font-size: 15px; color: var(--topo); }
+.bp-input {
+  width: 100%; margin-top: 28px; padding: 18px 24px; border: 1px solid var(--beige); border-radius: 999px; outline: none;
+  background: var(--blanco); color: var(--cacao); font: inherit; font-size: 20px; box-shadow: var(--sombra-1);
+  transition: border-color .3s var(--suave);
+}
+.bp-input:focus { border-color: var(--vino); }
+.bp-input::placeholder { color: var(--topo); opacity: .6; }
+.bp-lista {
+  list-style: none; margin: 12px 0 0; padding: 6px; border: 1px solid var(--beige); border-radius: 18px;
+  background: var(--blanco); box-shadow: var(--sombra-1);
+}
+.bp-lista button {
+  display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 12px 16px; border: 0; border-radius: 12px;
+  background: transparent; text-align: left;
+}
+.bp-lista button:hover, .bp-lista button:focus-visible { background: var(--lino); }
+.bp-lista b { font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.2; }
+.bp-lista span { font-size: 13px; color: var(--topo); }
+.bp-estado { margin-top: 14px; font-size: 14px; color: var(--topo); }
+.bp-error { margin-top: 14px; font-size: 14px; color: var(--vino); }
+
+.bp-ficha { margin-top: 56px; }
+.bp-marca { display: block; margin-bottom: 6px; color: var(--vino); }
+.bp-enlace { display: inline-block; margin-top: 12px; font-size: 13px; letter-spacing: .08em; color: var(--vino); }
+.bp-dos { display: grid; grid-template-columns: 1fr; gap: 44px; margin-top: 40px; }
+@media (min-width: 900px) { .bp-dos { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.bp-dos .bloque + .bloque { margin-top: 0; }
+.bp-sim { margin-top: 72px; }
+.bp-sim > .etiqueta { display: block; margin-bottom: 14px; }
