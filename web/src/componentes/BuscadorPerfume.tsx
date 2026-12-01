@@ -77,7 +77,7 @@ export default function BuscadorPerfume({ abierto, alCerrar }: { abierto: boolea
           <div className="contenedor bp-cuerpo">
             <h2 className="display bp-titulo">¿Qué fragancia quieres conocer?</h2>
             <p className="bp-sub">
-              Escribe el nombre o la marca{total ? ". Busco entre 136 213 perfumes con más de 300 votos" : ""}.
+              Escribe el nombre o la marca{total ? ". Busco entre 12 281 perfumes con más de 300 votos" : ""}.
             </p>
             <input ref={entrada} className="bp-input" type="search" value={consulta} placeholder="Sauvage, Black Opium, Dior…"
               aria-label="Nombre o marca de la fragancia" autoComplete="off" spellCheck={false}

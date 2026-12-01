@@ -15,8 +15,8 @@ const NODOS: { id: string; fn: string; que: string }[] = [
   { id: "dic", fn: "Diccionario", que: "cada concepto se traduce a notas y acordes con pesos" },
   { id: "filtros", fn: "Filtros duros", que: "sin notas prohibidas · género · más de 300 votos" },
   { id: "embudo", fn: "Embudo", que: "cuántos perfumes cumplen cada concepto (ajuste ≥ 0,35)" },
-  { id: "afinidad", fn: "Afinidad y orden", que: "ajuste = ½ notas + ½ acordes; se ordena por afinidad" },
-  { id: "resultado", fn: "Recomendación", que: "el de mayor afinidad y sus alternativas" },
+  { id: "afinidad", fn: "Afinidad y orden", que: "ajuste = ½ notas + ½ acordes; primero los que cumplen todo, luego por afinidad" },
+  { id: "resultado", fn: "Recomendación", que: "el que cumple todo con mayor afinidad y sus alternativas" },
 ];
 
 const ESTADO_TXT: Record<Estado, string> = { espera: "IDLE", activo: "RUN", hecho: "OK" };

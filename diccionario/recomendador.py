@@ -181,7 +181,7 @@ class Recomendador:
             if media <= 0:
                 continue
             afin[p.id] = media * penal; candidatos.append((media * (cobertura ** self.cob_exp) * self._calidad(p) * penal, p, ajustes, cobertura))
-        candidatos.sort(key=(lambda x: (-afin[x[1].id], -x[0])) if por == "afinidad" else (lambda x: (-x[0], -x[1].votos)))
+        candidatos.sort(key=(lambda x: (-x[3], -afin[x[1].id], -x[0])) if por == "afinidad" else (lambda x: (-x[0], -x[1].votos)))
         return candidatos, conceptos, orden
 
     def ranking(self, texto, min_votos=None):
