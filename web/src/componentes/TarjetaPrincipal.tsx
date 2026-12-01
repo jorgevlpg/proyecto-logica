@@ -24,7 +24,7 @@ export default function TarjetaPrincipal({ p }: { p: Perfume }) {
               <span className="sep">·</span><span>{formato(p.votos)} votos</span>
             </div>
             <div className="vitrina">
-              <Frasco c1={c1} c2={c2} marca={p.marca} nombre={p.nombre} afinidad={p.afinidad} />
+              <Frasco key={p.id} c1={c1} c2={c2} marca={p.marca} nombre={p.nombre} afinidad={p.afinidad} genero={p.genero} />
               <div>
                 <AnilloAfinidad valor={p.afinidad} />
                 <p className="cumple-txt" style={{ marginTop: 10 }}>Cumple {p.cumple} de {p.pedidos} cosas que pediste</p>
