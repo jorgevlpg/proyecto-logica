@@ -1,76 +1,71 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { info } from "../lib/api";
 import { formato, lujo } from "../lib/movimiento";
-import { useVivo } from "../lib/vivo";
+import { limpiarEventos, useVivo, type EventoMotor } from "../lib/vivo";
 import "../estilos/diagrama.css";
 
 type Estado = "espera" | "activo" | "hecho";
-type Clave = "texto" | "lexico" | "dic" | "filtros" | "embudo" | "afinidad" | "resultado";
 
-const NODOS: { clave: Clave; titulo: string; regla: string }[] = [
-  { clave: "texto", titulo: "Tu texto", regla: "hasta 600 caracteres" },
-  { clave: "lexico", titulo: "Lectura del texto", regla: "normaliza, corrige ortografía y detecta negaciones" },
-  { clave: "dic", titulo: "Diccionario", regla: "cada concepto se traduce a notas y acordes con pesos" },
-  { clave: "filtros", titulo: "Filtros duros", regla: "sin notas prohibidas · género · más de 300 votos" },
-  { clave: "embudo", titulo: "Embudo", regla: "cuántos perfumes cumplen cada concepto (ajuste ≥ 0,35)" },
-  { clave: "afinidad", titulo: "Afinidad y orden", regla: "ajuste = ½ notas + ½ acordes; se ordena por afinidad" },
-  { clave: "resultado", titulo: "Recomendación", regla: "el de mayor afinidad y sus alternativas" },
+/** Los pasos reales del motor, en el orden en que se ejecutan (nombres tomados del código fuente). */
+const NODOS: { id: string; fn: string; que: string }[] = [
+  { id: "ui", fn: "Hero.onChange → debounce 300 ms", que: "captura el texto (máx. 600 caracteres)" },
+  { id: "msg", fn: "worker.postMessage({ id, op, args })", que: "la página envía el comando al Web Worker" },
+  { id: "puente", fn: "puente.recomendar_json(texto, para)", que: "recorta a 1000 caracteres y valida para ∈ {hombre, mujer, unisex}" },
+  { id: "detectar", fn: "Interprete.detectar(texto)", que: "normaliza (NFD), n-gramas con _buscar(), variantes(), _corregir() Damerau-Levenshtein ≤ 2, negaciones y modificadores" },
+  { id: "interpretar", fn: "Interprete.interpretar(texto)", que: "peso por concepto (w₀ + 0,3·Σwᵢ, tope 2,0), notas prohibidas (puntaje ≥ 0,4), perfil de acordes" },
+  { id: "evaluar", fn: "Recomendador._evaluar(r, 300, para)", que: "filtra y puntúa cada perfume: ajuste = ½ notas + ½ acordes, cobertura (τ = 0,35); ordena por afinidad" },
+  { id: "embudo", fn: "vivos = [x for x in vivos if x[2][c] ≥ τ]", que: "cuenta cuántos perfumes cumplen cada concepto, en orden de peso" },
+  { id: "salida", fn: "diversidad · a_json() · json.dumps()", que: "una marca por alternativa, n = 5, serializa el resultado" },
+  { id: "resp", fn: "postMessage({ tipo: 'resp' }) → JSON.parse", que: "el worker responde y la página actualiza el estado de React" },
 ];
 
-const ETIQUETA: Record<Estado, string> = { espera: "en espera", activo: "procesando", hecho: "listo" };
+const ESTADO_TXT: Record<Estado, string> = { espera: "IDLE", activo: "RUN", hecho: "OK" };
 const pct = (x: number) => Math.round(x * 100) + " %";
+const kb = (b: number) => (b < 1024 ? b + " B" : (b / 1024).toFixed(1) + " KB");
 const mezcla = (t: number) => {
-  const a = [239, 230, 216], b = [110, 30, 46];
+  const a = [42, 51, 64], b = [76, 154, 255];
   return "rgb(" + a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",") + ")";
 };
+const kv = (k: string, valor: ReactNode) => (
+  <div className="dv-kv" key={k}><span>{k}</span><b>{valor}</b></div>
+);
 
-/** Icono propio de cada paso del flujo. */
-function Icono({ k }: { k: Clave }) {
-  let d: ReactNode;
-  switch (k) {
-    case "texto": d = <path d="M4 6h16M4 12h10M4 18h13" />; break;
-    case "lexico": d = <><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.2-4.2" /></>; break;
-    case "dic": d = <><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /><path d="M5 17a3 3 0 0 1 3-3h10" /></>; break;
-    case "filtros": d = <path d="M4 5h16l-6 8v6l-4-2v-4z" />; break;
-    case "embudo": d = <path d="M4 6h16M7 12h10M10 18h4" />; break;
-    case "afinidad": d = <><circle cx="12" cy="12" r="8" /><path d="M12 12l4-3" /></>; break;
-    default: d = <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />;
+/** Una línea del registro, como saldría en una terminal. */
+function linea(e: EventoMotor): string {
+  const t = (e.t / 1000).toFixed(3).padStart(8, " ") + "s  ";
+  if (e.tipo === "cmd") return t + "→ #" + e.id + " " + e.op + "(" + e.texto + ")";
+  if (e.tipo === "resp") {
+    return t + "← #" + e.id + " " + e.op + "  " + (e.ms !== undefined ? e.ms + " ms" : "—")
+      + (e.bytes !== undefined ? " · " + kb(e.bytes) : "") + (e.rtt !== undefined ? " · rtt " + e.rtt + " ms" : "");
   }
-  return <svg viewBox="0 0 24 24" aria-hidden>{d}</svg>;
+  if (e.tipo === "error") return t + "✕ " + (e.id !== undefined ? "#" + e.id + " " + e.op + ": " : "") + e.texto;
+  return t + "· " + e.texto + (e.ms !== undefined ? "  [" + e.ms + " ms]" : "");
 }
 
-/** Medidor circular de afinidad que se llena al aparecer. */
-function Anillo({ valor }: { valor: number }) {
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    const t = setTimeout(() => setV(Math.max(0, Math.min(1, valor))), 60);
-    return () => clearTimeout(t);
-  }, [valor]);
-  const r = 30, c = 2 * Math.PI * r;
-  return (
-    <svg className="dv-anillo" viewBox="0 0 80 80" width="84" height="84" role="img" aria-label={"Afinidad " + Math.round(valor * 100) + " por ciento"}>
-      <circle cx="40" cy="40" r={r} className="dv-anillo-fondo" />
-      <circle cx="40" cy="40" r={r} className="dv-anillo-valor" strokeDasharray={c} strokeDashoffset={c * (1 - v)} transform="rotate(-90 40 40)" />
-      <text x="40" y="46" textAnchor="middle" className="dv-anillo-txt">{Math.round(valor * 100)}</text>
-    </svg>
-  );
+function contarPendientes(ev: EventoMotor[]): number {
+  const cerrados = new Set<number>();
+  for (const e of ev) if ((e.tipo === "resp" || e.tipo === "error") && e.id !== undefined) cerrados.add(e.id);
+  return ev.filter((e) => e.tipo === "cmd" && e.id !== undefined && !cerrados.has(e.id)).length;
 }
 
-/** Botón casi invisible (esquina superior derecha) que abre un diagrama de flujo que reacciona a lo que escribes y buscas. */
+/** Botón casi invisible (esquina superior derecha) que abre la consola del motor: pipeline en vivo y registro de comandos. */
 export default function DiagramaVivo() {
   const v = useVivo();
   const [abierto, setAbierto] = useState(false);
   const [grande, setGrande] = useState(false);
   const [avance, setAvance] = useState(2);
   const [total, setTotal] = useState<number | null>(null);
+  const [verInterpretar, setVerInterpretar] = useState(true);
+  const logRef = useRef<HTMLDivElement>(null);
+  const pegado = useRef(true);
 
   // durante la búsqueda los pasos avanzan uno a uno hasta que llega el resultado
   useEffect(() => {
     if (v.fase !== "cargando") return;
     setAvance(2);
-    const t = setInterval(() => setAvance((a) => Math.min(a + 1, 5)), 380);
+    const t = setInterval(() => setAvance((a) => Math.min(a + 1, 8)), 380);
     return () => clearInterval(t);
   }, [v.fase]);
 
@@ -81,101 +76,105 @@ export default function DiagramaVivo() {
     return () => window.removeEventListener("keydown", f);
   }, [abierto]);
 
-  // cuántos perfumes hay en total (para dibujar cuánto queda tras los filtros)
+  // cuántos perfumes hay en la base web (para dibujar cuánto queda tras los filtros)
   useEffect(() => {
     if (!abierto || total !== null) return;
     info().then((d) => setTotal(d.elegibles)).catch(() => {});
   }, [abierto, total]);
 
+  const ev = v.eventos;
+  useEffect(() => {
+    const el = logRef.current;
+    if (el && pegado.current) el.scrollTop = el.scrollHeight;
+  }, [ev.length, abierto, verInterpretar]);
+
   const texto = v.texto.trim();
   const r = v.resultado;
   // el resultado solo cuenta si corresponde al texto actual
   const rv = r !== null && (v.fase === "cargando" || (v.fase === "resultado" && texto === r.texto.trim())) ? r : null;
-  const top = rv ? rv.recomendaciones[0] : undefined;
+  const top = rv ? rv.recomendaciones : [];
+  const pend = contarPendientes(ev);
+  const nCmd = ev.filter((e) => e.tipo === "cmd").length;
 
+  const ultimo = (tipo: EventoMotor["tipo"], op?: string): EventoMotor | undefined => {
+    for (let i = ev.length - 1; i >= 0; i--) {
+      if (ev[i].tipo === tipo && (!op || ev[i].op === op)) return ev[i];
+    }
+    return undefined;
+  };
+  const media = (op: string): number | null => {
+    const xs = ev.filter((e) => e.tipo === "resp" && e.op === op && e.ms !== undefined).slice(-20).map((e) => e.ms as number);
+    return xs.length > 0 ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+  };
+
+  // cuántos pasos están completos: con resultado todos; si no, depende de lo escrito o del avance durante la búsqueda
   const paso = v.fase === "error" ? -1
+    : rv ? NODOS.length
     : v.fase === "cargando" ? avance
-    : v.fase === "resultado" && rv ? NODOS.length
-    : texto ? (v.entendido.length > 0 ? 2 : 1)
+    : texto ? (v.entendido.length > 0 ? 5 : 2)
     : 0;
-  const estadoDe = (i: number): Estado => (i < paso ? "hecho" : i === paso ? "activo" : "espera");
+  const activo = v.fase === "cargando" && !rv ? paso : -1;
+  const estadoDe = (i: number): Estado => (i < paso ? "hecho" : i === activo ? "activo" : "espera");
   const progreso = Math.max(0, Math.min(NODOS.length, paso)) / NODOS.length;
 
-  const detalle = (k: Clave): ReactNode => {
-    switch (k) {
-      case "texto":
-        return texto ? (
-          <span className="dv-texto">«{texto.length > 90 ? texto.slice(0, 89) + "…" : texto}»{v.fase === "inicio" && <i className="dv-caret" />}</span>
-        ) : "Esperando tu recuerdo…";
-      case "lexico":
-        if (v.entendido.length + v.no.length === 0) return "Sin palabras reconocidas todavía.";
-        return (
-          <span className="dv-chips">
-            {v.entendido.map((e, i) => (
-              <span key={e.concepto + e.palabra + i} className={"dv-chip" + (e.negado ? " neg" : "")}>
-                {e.negado ? "sin " : ""}{e.palabra}
-                {e.peso !== 1 && !e.negado ? <em>×{e.peso}</em> : null}
-                {e.corregida ? <em>corregida</em> : null}
-              </span>
-            ))}
-            {v.no.map((p) => <span key={"no" + p} className="dv-chip no">{p}</span>)}
-          </span>
-        );
-      case "dic": {
-        const conceptos = Array.from(new Set(v.entendido.filter((e) => !e.negado).map((e) => e.concepto)));
-        if (conceptos.length === 0) return "Aún sin conceptos.";
+  const detalle = (id: string): ReactNode => {
+    const pedidos = Array.from(new Set(v.entendido.filter((e) => !e.negado).map((e) => e.concepto)));
+    const evitados = Array.from(new Set(v.entendido.filter((e) => e.negado).map((e) => e.concepto)));
+    switch (id) {
+      case "ui":
+        return <>{kv("texto", texto.length + " / 600 c")}{kv("próxima op", v.fase === "cargando" ? "recomendar" : "interpretar (vista previa)")}</>;
+      case "msg": {
+        const c = ultimo("cmd");
+        if (!c) return "sin comandos todavía";
+        return <>{kv("op", c.op)}{kv("id", "#" + c.id)}{kv("args", c.texto)}{kv("pendientes", pend)}</>;
+      }
+      case "puente":
+        return <>{kv("para", v.para ?? "— (todos)")}{kv("texto[:1000]", Math.min(texto.length, 1000) + " c")}</>;
+      case "detectar":
         return (
           <>
-            <span className="dv-chips">
-              {conceptos.map((c) => <span key={c} className="dv-tag">{c.split("_").join(" ")}</span>)}
-            </span>
-            {top && (
-              <>
-                <small className="dv-sub">Acordes del perfume ganador</small>
-                <div className="dv-acs">
-                  {top.acordes.slice(0, 6).map((a) => (
-                    <div key={a.acorde} className="dv-ac" title={a.responde_a.length > 0 ? "Responde a: " + a.responde_a.join(", ") : a.es}>
-                      <div className="dv-ac-barra" style={{ width: Math.max(a.valor, 14) + "%", background: a.color, color: a.texto }}>{a.es}</div>
-                      <span className="num">{a.valor}</span>
-                    </div>
-                  ))}
-                </div>
-              </>
+            {kv("entendidas", v.entendido.length)}{kv("no reconocidas", v.no.length)}
+            {kv("corregidas", v.entendido.filter((e) => e.corregida).length)}{kv("negadas", v.entendido.filter((e) => e.negado).length)}
+            {v.entendido.length > 0 && (
+              <div className="dv-tokens">
+                {v.entendido.slice(0, 12).map((e, i) => (
+                  <div key={e.concepto + e.palabra + i} className={e.negado ? "neg" : ""}>
+                    {e.palabra} → {e.concepto}{e.negado ? " [NEG]" : " ×" + e.peso}{e.corregida ? " [corr]" : ""}
+                  </div>
+                ))}
+                {v.no.map((p) => <div key={"no" + p} className="no">{p} → ∅</div>)}
+              </div>
             )}
+            {v.avisos.map((a, i) => <div key={"av" + i} className="dv-aviso">{a}</div>)}
           </>
         );
-      }
-      case "filtros": {
-        const prohibidos = v.entendido.filter((e) => e.negado);
+      case "interpretar":
         return (
           <>
-            <span className="dv-chips">
-              <span className="dv-pildora">{v.para ? "para " + v.para : "para todos"}</span>
-              <span className="dv-pildora">+300 votos</span>
-              {prohibidos.map((e, i) => <span key={e.palabra + i} className="dv-pildora neg">sin {e.palabra}</span>)}
-            </span>
-            {rv ? (
-              <>
-                <div className="dv-medidor">
-                  <div className="dv-medidor-relleno" style={{ width: (total ? Math.max(3, Math.min(100, (rv.elegibles / total) * 100)) : 100) + "%" }} />
-                </div>
-                <small className="dv-sub">{formato(rv.elegibles)} de {total ? formato(total) : "…"} perfumes siguen en juego</small>
-              </>
-            ) : "calculando…"}
+            {kv("conceptos pedidos", pedidos.length)}{kv("conceptos evitados", evitados.length)}{kv("umbral prohibir", "0,4")}
+            {evitados.length > 0 && <div className="dv-tokens"><div className="neg">sin: {evitados.join(", ")}</div></div>}
           </>
         );
-      }
+      case "evaluar":
+        return (
+          <>
+            {kv("perfumes en base", total ? formato(total) : "…")}{kv("elegibles", rv ? formato(rv.elegibles) : "calculando…")}
+            {rv && total ? (
+              <div className="dv-medidor"><div className="dv-medidor-relleno" style={{ width: Math.max(2, Math.min(100, (rv.elegibles / total) * 100)) + "%" }} /></div>
+            ) : null}
+          </>
+        );
       case "embudo": {
         if (!rv) return "calculando…";
-        const filas = [{ etiqueta: "Elegibles", cuenta: rv.elegibles }, ...rv.embudo];
+        const filas = [{ etiqueta: "elegibles", cuenta: rv.elegibles }, ...rv.embudo];
         const maxL = Math.log(rv.elegibles + 1) || 1;
         return (
           <div className="dv-emb">
             {filas.map((f, i) => {
               const t = filas.length > 1 ? i / (filas.length - 1) : 0;
-              const ancho = Math.max(26, (Math.log(f.cuenta + 1) / maxL) * 100);
+              const ancho = Math.max(30, (Math.log(f.cuenta + 1) / maxL) * 100);
               return (
-                <div key={i} className="dv-emb-barra" style={{ width: ancho + "%", background: mezcla(t * 0.95 + 0.05), color: t < 0.45 ? "var(--cacao)" : "var(--marfil)", animationDelay: i * 0.12 + "s" }}>
+                <div key={i} className="dv-emb-barra" style={{ width: ancho + "%", background: mezcla(t), animationDelay: i * 0.1 + "s" }}>
                   <span>{f.etiqueta}</span><b className="num">{formato(f.cuenta)}</b>
                 </div>
               );
@@ -183,46 +182,37 @@ export default function DiagramaVivo() {
           </div>
         );
       }
-      case "afinidad":
-        if (!rv || !top) return "calculando…";
+      case "salida":
+        if (!rv || top.length === 0) return "calculando…";
         return (
-          <>
-            <div className="dv-afin">
-              <Anillo valor={top.afinidad} />
-              <div className="dv-afin-txt">
-                <b>{top.marca} · {top.nombre}</b>
-                <small>cumple {top.cumple} de {top.pedidos} cosas que pediste</small>
+          <div className="dv-top">
+            {top.map((p, i) => (
+              <div key={p.id} className="dv-top-fila">
+                <span className="dv-top-n">{i + 1}</span>
+                <span className="dv-top-nombre" title={p.marca + " · " + p.nombre}>{p.marca} · {p.nombre}</span>
+                <b className="num">{pct(p.afinidad)}</b>
+                <i style={{ width: Math.max(4, p.afinidad * 100) + "%" }} />
               </div>
-            </div>
-            <small className="dv-sub">Orden por afinidad</small>
-            <div className="dv-rank">
-              {rv.recomendaciones.map((p, i) => (
-                <div key={p.id} className={"dv-rank-fila" + (i === 0 ? " primero" : "")} title={p.marca + " · " + p.nombre}>
-                  <span className="dv-rank-n">{i + 1}</span>
-                  <div className="dv-rank-barra" style={{ width: Math.max(6, p.afinidad * 100) + "%" }} />
-                  <span className="dv-rank-v num">{pct(p.afinidad)}</span>
-                </div>
-              ))}
-            </div>
-          </>
+            ))}
+          </div>
         );
-      default:
-        if (!rv || !top) return "calculando…";
-        return (
-          <>
-            <div className="dv-franja">
-              {top.acordes.slice(0, 4).map((a) => <i key={a.acorde} style={{ background: a.color, flex: a.valor }} />)}
-            </div>
-            <b className="dv-ganador">{top.nombre}</b>
-            <small className="dv-sub">{top.marca}{rv.recomendaciones.length > 1 ? " · " + (rv.recomendaciones.length - 1) + " alternativas" : ""}</small>
-          </>
-        );
+      default: {
+        const x = ultimo("resp", "recomendar") ?? ultimo("resp");
+        if (!x) return "sin respuestas todavía";
+        return <>{kv("op", x.op + " #" + x.id)}{kv("worker", x.ms !== undefined ? x.ms + " ms" : "—")}{kv("payload", x.bytes !== undefined ? kb(x.bytes) : "—")}{kv("ida y vuelta", x.rtt !== undefined ? x.rtt + " ms" : "—")}</>;
+      }
     }
   };
 
+  const lineas = ev.filter((e) => verInterpretar || e.op !== "interpretar").slice(-150);
+  const copiar = () => { void navigator.clipboard?.writeText(lineas.map(linea).join("\n")).catch(() => {}); };
+  const rec = ultimo("resp", "recomendar");
+  const mInt = media("interpretar");
+  const motorTxt = v.motor === "listo" ? "READY" : v.motor === "error" ? "ERROR" : "BOOTING";
+
   return (
     <>
-      <button className={"dv-boton" + (v.fase === "cargando" ? " vivo" : "")} aria-label="Diagrama de flujo en vivo"
+      <button className={"dv-boton" + (v.fase === "cargando" ? " vivo" : "")} aria-label="Consola del motor en vivo"
         aria-expanded={abierto} aria-controls="dv-panel" onClick={() => setAbierto((a) => !a)}>
         <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden>
           <circle cx="2.5" cy="2.5" r="1.5" /><circle cx="9.5" cy="6" r="1.5" /><circle cx="2.5" cy="9.5" r="1.5" />
@@ -231,49 +221,90 @@ export default function DiagramaVivo() {
       </button>
       <AnimatePresence>
         {abierto && (
-          <motion.aside id="dv-panel" className={"dv-panel" + (grande ? " grande" : "")} aria-label="Diagrama de flujo en vivo"
-            initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 40 }} transition={{ duration: 0.35, ease: lujo }}>
+          <motion.aside id="dv-panel" className={"dv-panel" + (grande ? " grande" : "")} aria-label="Consola del motor" data-lenis-prevent="true"
+            initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 40 }} transition={{ duration: 0.3, ease: lujo }}>
             <div className="dv-cab">
-              <span className="etiqueta">Cómo piensa el motor</span>
+              <div>
+                <div className="dv-titulo">Engine trace</div>
+                <div className="dv-sub">Pyodide 0.26.4 · Web Worker · SQLite · {total ? formato(total) + " perfumes" : "base web"}</div>
+              </div>
               <span className="dv-botones">
                 <button className="dv-icono" aria-label={grande ? "Reducir el panel" : "Ampliar el panel"} onClick={() => setGrande((g) => !g)}>
                   <svg viewBox="0 0 24 24" aria-hidden>
                     {grande ? <path d="M9 4v5H4M15 20v-5h5M9 9L4 4M15 15l5 5" /> : <path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6" />}
                   </svg>
                 </button>
-                <button className="dv-icono" aria-label="Cerrar diagrama" onClick={() => setAbierto(false)}><X size={18} strokeWidth={1.25} /></button>
+                <button className="dv-icono" aria-label="Cerrar la consola" onClick={() => setAbierto(false)}><X size={18} strokeWidth={1.5} /></button>
               </span>
             </div>
-            <div className="dv-progreso" role="progressbar" aria-label="Avance del motor" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progreso * 100)}>
+            <div className="dv-estadobar">
+              <span className="dv-estmotor"><i className={"dv-led " + v.motor} />{motorTxt}</span>
+              <span>boot {v.motorMs !== null ? formato(v.motorMs) + " ms" : "…"}</span>
+              <span>cola {pend}</span>
+              <span>cmds {nCmd}</span>
+              <span>fase {v.fase}</span>
+            </div>
+            <div className="dv-progreso" role="progressbar" aria-label="Avance del pipeline" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progreso * 100)}>
               <i style={{ width: progreso * 100 + "%" }} />
             </div>
-            <ol className="dv-flujo">
-              {NODOS.map((n, i) => {
-                const e = estadoDe(i);
-                return (
-                  <li key={n.clave} className={"dv-nodo " + e} aria-current={e === "activo" ? "step" : undefined}>
-                    <div className="dv-riel">
-                      <span className="dv-ico"><Icono k={n.clave} /></span>
-                      <span className="dv-con" aria-hidden />
-                    </div>
-                    <div className="dv-tarjeta">
-                      <div className="dv-fila">
-                        <b className="dv-titulo">{n.titulo}</b>
-                        <span className="dv-estado">{ETIQUETA[e]}</span>
-                      </div>
-                      <small className="dv-regla">{n.regla}</small>
-                      {e !== "espera" && (
-                        <motion.div className="dv-dato" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-                          {detalle(n.clave)}
-                        </motion.div>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-            {v.fase === "error" && <p className="dv-nota error">El motor no respondió. El diagrama se reanuda en la próxima búsqueda.</p>}
-            <p className="dv-nota">Los números salen del motor en vivo. El avance entre pasos mientras se busca es ilustrativo.</p>
+
+            <div className="dv-cuerpo">
+              <section className="dv-sec dv-pipe">
+                <h3 className="dv-h">Pipeline</h3>
+                <ol className="dv-flujo">
+                  {NODOS.map((n, i) => {
+                    const e = estadoDe(i);
+                    return (
+                      <li key={n.id} className={"dv-nodo " + e} aria-current={e === "activo" ? "step" : undefined}>
+                        <div className="dv-riel">
+                          <span className="dv-num">{String(i + 1).padStart(2, "0")}</span>
+                          <span className="dv-con" aria-hidden />
+                        </div>
+                        <div className="dv-tarjeta">
+                          <div className="dv-fila">
+                            <code className="dv-fn">{n.fn}</code>
+                            <span className="dv-estado">{ESTADO_TXT[e]}</span>
+                          </div>
+                          <p className="dv-regla">{n.que}</p>
+                          {e !== "espera" && <div className="dv-dato">{detalle(n.id)}</div>}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+
+              <section className="dv-sec dv-registro">
+                <div className="dv-regcab">
+                  <h3 className="dv-h">Registro de comandos</h3>
+                  <span className="dv-acciones">
+                    <label className="dv-chk"><input type="checkbox" checked={verInterpretar} onChange={(e) => setVerInterpretar(e.target.checked)} />interpretar</label>
+                    <button className="dv-mini" onClick={copiar}>copiar</button>
+                    <button className="dv-mini" onClick={() => limpiarEventos()}>limpiar</button>
+                  </span>
+                </div>
+                <div className="dv-log" ref={logRef} onScroll={(e) => {
+                  const el = e.currentTarget;
+                  pegado.current = el.scrollHeight - el.scrollTop - el.clientHeight < 24;
+                }}>
+                  {lineas.length === 0 && <div className="dv-log-l boot">sin eventos todavía</div>}
+                  {lineas.map((e) => <div key={e.n} className={"dv-log-l " + e.tipo}>{linea(e)}</div>)}
+                </div>
+              </section>
+
+              <section className="dv-sec dv-metricas">
+                <h3 className="dv-h">Métricas</h3>
+                <div className="dv-grid">
+                  <div><span>recomendar · último</span><b className="num">{rec && rec.ms !== undefined ? rec.ms + " ms" : "—"}</b></div>
+                  <div><span>interpretar · media 20</span><b className="num">{mInt !== null ? mInt.toFixed(1) + " ms" : "—"}</b></div>
+                  <div><span>payload · recomendar</span><b className="num">{rec && rec.bytes !== undefined ? kb(rec.bytes) : "—"}</b></div>
+                  <div><span>ida y vuelta · último</span><b className="num">{rec && rec.rtt !== undefined ? rec.rtt + " ms" : "—"}</b></div>
+                </div>
+              </section>
+            </div>
+
+            {v.fase === "error" && <p className="dv-nota error">El motor no respondió. El pipeline se reanuda en la próxima búsqueda.</p>}
+            <p className="dv-nota">Los ms, bytes, comandos y datos son reales (medidos en el worker y en la página). El orden de los pasos sale del código; el ritmo entre pasos mientras se busca es estimado.</p>
           </motion.aside>
         )}
       </AnimatePresence>

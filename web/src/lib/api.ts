@@ -25,10 +25,13 @@ export interface Info { perfumes: number; elegibles: number; palabras: number; c
 export type Para = "hombre" | "mujer" | "unisex";
 
 // ---- modo estatico (GitHub Pages): el mismo Python corre en el navegador con Pyodide ----
+import { publicar, registrar } from "./vivo";
+
 const ESTATICO = import.meta.env.VITE_ESTATICO === "1";
 let worker: Worker | null = null;
 let sigId = 1;
-const pendientes = new Map<number, { ok: (d: unknown) => void; mal: (e: Error) => void }>();
+const pendientes = new Map<number, { ok: (d: unknown) => void; mal: (e: Error) => void; op: string; t0: number }>();
+const resumenArgs = (a: unknown[]) => { const s = JSON.stringify(a); return s.length > 90 ? s.slice(0, 89) + "…" : s; };
 let listoOk: () => void = () => {};
 let listoMal: (e: Error) => void = () => {};
 export const motorListo: Promise<void> = new Promise((ok, mal) => { listoOk = ok; listoMal = mal; });
@@ -37,14 +40,27 @@ motorListo.catch(() => {});
 export function iniciarMotor() {
   if (!ESTATICO || worker) return;
   worker = new Worker("./pyodide-worker.js");
+  registrar({ tipo: "boot", texto: "new Worker(\"./pyodide-worker.js\")" });
   worker.onmessage = (e: MessageEvent) => {
     const m = e.data;
-    if (m.tipo === "listo") listoOk();
-    else if (m.tipo === "error") listoMal(new Error(m.mensaje));
+    if (m.tipo === "listo") {
+      listoOk();
+      publicar({ motor: "listo", motorMs: m.ms ?? null });
+      registrar({ tipo: "boot", texto: "motor listo", ms: m.ms });
+    } else if (m.tipo === "log") registrar({ tipo: "boot", texto: m.texto, ms: m.ms });
+    else if (m.tipo === "error") {
+      listoMal(new Error(m.mensaje));
+      publicar({ motor: "error" });
+      registrar({ tipo: "error", texto: String(m.mensaje) });
+    }
     else if (m.tipo === "resp") {
       const p = pendientes.get(m.id);
       pendientes.delete(m.id);
-      if (p) (m.error ? p.mal(new Error(m.error)) : p.ok(m.datos));
+      if (p) {
+        registrar({ tipo: m.error ? "error" : "resp", id: m.id, op: p.op, texto: m.error ? String(m.error) : "", ms: m.ms, bytes: m.bytes,
+          rtt: Math.round((performance.now() - p.t0) * 10) / 10 });
+        if (m.error) p.mal(new Error(m.error)); else p.ok(m.datos);
+      }
     }
   };
   worker.onerror = () => listoMal(new Error("No se pudo iniciar el motor"));
@@ -54,7 +70,8 @@ function llamar<T>(op: string, ...args: unknown[]): Promise<T> {
   iniciarMotor();
   return new Promise<T>((ok, mal) => {
     const id = sigId++;
-    pendientes.set(id, { ok: ok as (d: unknown) => void, mal });
+    pendientes.set(id, { ok: ok as (d: unknown) => void, mal, op, t0: performance.now() });
+    registrar({ tipo: "cmd", id, op, texto: resumenArgs(args) });
     worker!.postMessage({ id, op, args });
   });
 }
