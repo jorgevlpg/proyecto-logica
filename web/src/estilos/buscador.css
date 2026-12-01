@@ -38,3 +38,8 @@
 .bp-dos .bloque + .bloque { margin-top: 0; }
 .bp-sim { margin-top: 72px; }
 .bp-sim > .etiqueta { display: block; margin-bottom: 14px; }
+.bp-input::-webkit-search-cancel-button {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-left: 8px; cursor: pointer; opacity: .75;
+  background: no-repeat center / 16px url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23755E4D' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+}
+.bp-input::-webkit-search-cancel-button:hover { opacity: 1; }
