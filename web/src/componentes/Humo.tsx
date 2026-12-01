@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import "../estilos/humo.css";
 
-/** Tonos del humo: vino y rosas que combinan con la paleta del sitio. */
-const COLORES = ["#6E1E2E", "#9C4A57", "#4A1220", "#B5646F"];
+/** Tonos del humo: dorados y champán cálidos. Son claros para que las letras oscuras resalten y combinan con las hojas de otoño. */
+const COLORES = ["#D9A441", "#E8B96F", "#CC8E45", "#EFCB98"];
 
 /** Cada columna de humo nace en el centro, crece poco y viaja lejos mientras se desvanece. */
 const BOLAS = Array.from({ length: 12 }, (_, i) => {
@@ -16,7 +16,7 @@ const BOLAS = Array.from({ length: 12 }, (_, i) => {
     y: Math.round(Math.sin(ang) * alcance * 0.62 * 10) / 10,
     s: 1.7 + (i % 3) * 0.35,                     // cuánto crece
     g: (i % 2 ? 1 : -1) * (16 + (i % 3) * 10),   // giro suave (grados)
-    o: 0.3 + (i % 3) * 0.05,                     // densidad
+    o: 0.34 + (i % 3) * 0.05,                     // densidad
     c: COLORES[i % COLORES.length],
   };
 });
