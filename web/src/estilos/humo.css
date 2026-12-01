@@ -1,0 +1,30 @@
+/* ---------- Humo espeso de difusor (inicio) ---------- */
+.humo { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+
+/* la fuente: un núcleo vino que respira en el centro */
+.humo::before {
+  content: ""; position: absolute; left: 50%; top: 46%; width: 240px; height: 240px; margin: -120px 0 0 -120px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(110, 30, 46, .38) 0%, rgba(110, 30, 46, 0) 70%);
+  filter: blur(18px); animation: humo-nucleo 5.5s ease-in-out infinite;
+}
+@keyframes humo-nucleo { 50% { transform: scale(1.35); opacity: .65; } }
+
+.humo i {
+  position: absolute; left: 50%; top: 46%; width: var(--t); height: var(--t); margin: calc(var(--t) / -2) 0 0 calc(var(--t) / -2);
+  border-radius: 52% 46% 54% 48% / 50% 44% 56% 50%;
+  background: radial-gradient(circle at 42% 40%, var(--c) 0%, transparent 68%);
+  filter: blur(26px); opacity: 0; transform: translate(0, 0) scale(.12);
+  animation: humo-sube var(--d) cubic-bezier(.2, .6, .3, 1) var(--r) infinite; will-change: transform, opacity;
+}
+@keyframes humo-sube {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.12) rotate(0deg); }
+  14%  { opacity: var(--o); }
+  70%  { opacity: calc(var(--o) * .55); }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(var(--s)) rotate(var(--g)); }
+}
+
+@media (max-width: 760px) { .humo i { filter: blur(20px); } }
+@media (prefers-reduced-motion: reduce) {
+  .humo i { animation: none; opacity: calc(var(--o) * .5); transform: scale(1.4); }
+  .humo::before { animation: none; }
+}
