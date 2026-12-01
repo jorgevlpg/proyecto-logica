@@ -1,10 +1,10 @@
 /* ---------- Humo espeso de difusor (inicio) ---------- */
 .humo { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
 
-/* la fuente: un núcleo vino que respira en el centro */
+/* la fuente: un núcleo dorado que respira en el centro */
 .humo::before {
   content: ""; position: absolute; left: 50%; top: 46%; width: 260px; height: 260px; margin: -130px 0 0 -130px;
-  border-radius: 50%; background: radial-gradient(circle, rgba(110, 30, 46, .5) 0%, rgba(110, 30, 46, 0) 68%);
+  border-radius: 50%; background: radial-gradient(circle, rgba(217, 164, 65, .55) 0%, rgba(217, 164, 65, 0) 68%);
   filter: blur(14px); animation: humo-nucleo 5.5s ease-in-out infinite;
 }
 @keyframes humo-nucleo { 50% { transform: scale(1.3); opacity: .7; } }
