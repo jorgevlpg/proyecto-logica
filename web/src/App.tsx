@@ -16,6 +16,7 @@ import ComoFunciona from "./componentes/ComoFunciona";
 import Vacio from "./componentes/Vacio";
 import Pie from "./componentes/Pie";
 import DiagramaVivo from "./componentes/DiagramaVivo";
+import BuscadorPerfume from "./componentes/BuscadorPerfume";
 import { publicar } from "./lib/vivo";
 
 type Fase = "inicio" | "cargando" | "resultado" | "error";
@@ -31,6 +32,7 @@ export default function App() {
   useEffect(() => { publicar({ fase, resultado: datos ?? previo, para }); }, [fase, datos, previo, para]);
   const [sel, setSel] = useState(0);
   const [error, setError] = useState("");
+  const [buscando, setBuscando] = useState(false);
   const caja = useRef<{ enfocar: () => void; escribir: (t: string) => void } | null>(null);
 
   const enviar = useCallback(async (texto: string) => {
@@ -55,7 +57,7 @@ export default function App() {
     }
   }, []);
 
-  const buscar = () => { irA(0); setTimeout(() => caja.current?.enfocar(), 700); };
+  const buscar = () => setBuscando(true);
   const otro = () => { irA(0); setTimeout(() => caja.current?.enfocar(), 900); };
   const sugerido = (t: string) => { irA(0); caja.current?.escribir(t); setTimeout(() => enviar(t), 500); };
 
@@ -67,6 +69,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <Atmosfera />
       <DiagramaVivo />
+      <BuscadorPerfume abierto={buscando} alCerrar={() => setBuscando(false)} />
       <IntroMarca />
       <Navegacion alBuscar={buscar} />
       <main>

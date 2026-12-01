@@ -2,7 +2,7 @@
    No hay servidor ni APIs: el diccionario y la base de datos se descargan con la pagina. */
 importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
 
-const ARCHIVOS = ["nariz_diccionario.py", "recomendador.py", "puente.py", "diccionario.json",
+const ARCHIVOS = ["nariz_diccionario.py", "recomendador.py", "puente.py", "buscador.py", "diccionario.json",
                   "acordes_estilo.json", "info.json", "perfumes_web.db"];
 let puente = null;
 
@@ -27,7 +27,8 @@ onmessage = async (e) => {
   try {
     await inicio;
     if (!puente) throw new Error("El motor no pudo iniciar");
-    const fn = { recomendar: puente.recomendar_json, interpretar: puente.interpretar_json, info: puente.info_json }[op];
+    const fn = { recomendar: puente.recomendar_json, interpretar: puente.interpretar_json, info: puente.info_json,
+                 buscar: puente.buscar_json, ficha: puente.ficha_json }[op];
     postMessage({ tipo: "resp", id, datos: JSON.parse(fn(...args)) });
   } catch (err) {
     postMessage({ tipo: "resp", id, error: String(err) });

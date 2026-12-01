@@ -82,3 +82,17 @@ export async function info(): Promise<Info> {
   const r = await fetch("/api/info");
   return r.json();
 }
+
+// ---- buscador de una fragancia por nombre o marca (toda la biblioteca publicada) ----
+export interface Resumen { id: number; nombre: string; marca: string; anio: number | null; genero: string; rating: number; votos: number }
+export interface Similar extends Resumen { similitud: number; acordes: Acorde[] }
+export interface Ficha extends Resumen { url: string; acordes: Acorde[]; piramide: Perfume["piramide"]; similares: Similar[] }
+
+export async function buscarPerfumes(texto: string): Promise<Resumen[]> {
+  if (!ESTATICO) throw new Error("La búsqueda necesita el motor del navegador");
+  return llamar<Resumen[]>("buscar", texto);
+}
+export async function fichaPerfume(id: number): Promise<Ficha | null> {
+  if (!ESTATICO) throw new Error("La búsqueda necesita el motor del navegador");
+  return llamar<Ficha | null>("ficha", id);
+}
