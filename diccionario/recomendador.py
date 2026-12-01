@@ -114,6 +114,11 @@ class Recomendador:
         r = self.nariz.interpretar(texto)
         res = {"texto": texto, "interpretacion": r, "recomendaciones": [], "embudo": [], "mensaje": None}
         positivos = {c: w for c, w in r["pesos"].items()}
+        if r.get("contradicciones"):
+            pares = " · ".join(f"«{a}» y «{b}»" for a, b in r["contradicciones"])
+            res["mensaje"] = ("Hubo una contradicción en tu texto: pediste " + pares + " a la vez, y no puedo decirte a qué huele eso. "
+                              "Elige una de las dos, o cuéntame en qué momento quieres cada una.")
+            return res
         if not positivos:
             res["mensaje"] = ("No tengo suficiente información para recomendar. "
                               + (r["avisos"][0] if r["avisos"] else "Cuéntame qué quieres que huela: un lugar, un momento, "
