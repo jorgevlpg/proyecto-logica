@@ -94,6 +94,11 @@ def variantes(tok):
     return v
 
 
+# Pares de conceptos opuestos: pedir los dos a la vez (sin negar ninguno) es una contradiccion.
+OPUESTOS = [("dulce", "amargo"), ("calido", "frio"), ("dia", "noche"), ("verano", "invierno"),
+            ("juvenil", "maduro"), ("suave", "intenso"), ("relajante", "energetico")]
+
+
 class Interprete:
     def __init__(self, ruta="diccionario.json"):
         d = json.load(open(ruta, encoding="utf-8"))
@@ -370,6 +375,14 @@ class Interprete:
         mx = max(perfil.values()) if perfil else 1
         perfil_completo = {a: round(v / mx, 3) for a, v in perfil.most_common()}
 
+        # contradicciones entre conceptos opuestos (p. ej. dulce y amargo pedidos a la vez)
+        palabra = {d["concepto"]: d["palabra"] for d in detectados if not d["negado"]}
+        contradicciones = []
+        for x, y in OPUESTOS:
+            if x in pos and y in pos:
+                contradicciones.append([palabra.get(x, x), palabra.get(y, y)])
+                avisos.append(f"Pediste '{palabra.get(x, x)}' y '{palabra.get(y, y)}' a la vez, y se contradicen.")
+
         if neg and not pos:
             avisos.append("Solo dijiste lo que no quieres; dime también qué buscas.")
         if not detectados and not no_rec:
@@ -388,7 +401,7 @@ class Interprete:
                 "notas": ranking[:top], "todas_notas": {r["nota"]: r["puntaje"] for r in ranking},
                 "por_nivel": por_nivel, "prohibidas": sorted(prohibidas),
                 "acordes": dict(list(perfil_completo.items())[:8]), "perfil_acordes": perfil_completo,
-                "nombradas": sorted(nombradas),
+                "nombradas": sorted(nombradas), "contradicciones": contradicciones,
                 "cubren_todo": [r["nota"] for r in ranking if r["cobertura"] == 1.0][:10]}
 
 
