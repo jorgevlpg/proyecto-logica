@@ -6,7 +6,6 @@ import { lujo } from "../lib/movimiento";
 
 const ENLACES = [
   { id: "como", texto: "Cómo funciona" },
-  { id: "metodo", texto: "Método" },
   { id: "equipo", texto: "Equipo" },
 ];
 
