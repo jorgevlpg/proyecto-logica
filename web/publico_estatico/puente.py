@@ -92,3 +92,55 @@ def interpretar_json(texto):
 
 def info_json():
     return json.dumps(INFO)
+
+
+# ---------------------------------------------------------------- buscador de una fragancia
+_BUSCADOR = None
+
+
+def _buscador():
+    global _BUSCADOR
+    if _BUSCADOR is None:
+        from buscador import Buscador
+        _BUSCADOR = Buscador(REC.perfumes)
+    return _BUSCADOR
+
+
+def _resumen(p):
+    return {"id": p.id, "nombre": p.nombre, "marca": p.marca, "anio": p.anio,
+            "genero": GENERO_ES.get(p.genero, p.genero), "rating": _r(p.rating, 2), "votos": p.votos}
+
+
+def _acordes(p, k=10):
+    out = []
+    for a, v in sorted(p.acordes.items(), key=lambda kv: -kv[1])[:k]:
+        st = ESTILO.get(a, ESTILO_DEFECTO)
+        out.append({"acorde": a, "es": st.get("es") or a, "valor": v, "color": st["color"],
+                    "texto": st["texto"], "responde_a": []})
+    return out
+
+
+def buscar_json(texto):
+    return json.dumps([_resumen(p) for p in _buscador().buscar(str(texto)[:80])], ensure_ascii=False)
+
+
+def ficha_json(pid):
+    b = _buscador()
+    p = b.por_id.get(int(pid))
+    if p is None:
+        return json.dumps(None)
+    pir = {"salida": [], "corazon": [], "fondo": [], "plana": []}
+    for n, nivel in p.niveles.items():
+        pir.setdefault(nivel, []).append({"nota": n, "es": REC.es.get(n, n), "responde_a": []})
+    similares = []
+    for sim, q in b.similares(p):
+        d = _resumen(q)
+        d["similitud"] = _r(sim)
+        d["acordes"] = _acordes(q, 3)
+        similares.append(d)
+    d = _resumen(p)
+    d["url"] = p.url
+    d["acordes"] = _acordes(p)
+    d["piramide"] = pir
+    d["similares"] = similares
+    return json.dumps(d, ensure_ascii=False)
