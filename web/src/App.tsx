@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
 import { recomendar, type Para, type Resultado } from "./lib/api";
 import { irA } from "./lib/scroll";
@@ -15,6 +15,8 @@ import Alternativas from "./componentes/Alternativas";
 import ComoFunciona from "./componentes/ComoFunciona";
 import Vacio from "./componentes/Vacio";
 import Pie from "./componentes/Pie";
+import DiagramaVivo from "./componentes/DiagramaVivo";
+import { publicar } from "./lib/vivo";
 
 type Fase = "inicio" | "cargando" | "resultado" | "error";
 const MIN_DESTILADO = 1800;
@@ -26,6 +28,7 @@ export default function App() {
   const [para, setPara] = useState<Para | null>(null);
   const paraRef = useRef<Para | null>(null);
   paraRef.current = para;
+  useEffect(() => { publicar({ fase, resultado: datos ?? previo, para }); }, [fase, datos, previo, para]);
   const [sel, setSel] = useState(0);
   const [error, setError] = useState("");
   const caja = useRef<{ enfocar: () => void; escribir: (t: string) => void } | null>(null);
@@ -63,6 +66,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Atmosfera />
+      <DiagramaVivo />
       <IntroMarca />
       <Navegacion alBuscar={buscar} />
       <main>
