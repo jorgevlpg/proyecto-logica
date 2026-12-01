@@ -1,0 +1,23 @@
+/* ---------- Hojas de otoño que cruzan el inicio ---------- */
+.hojas { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+
+/* 1) viaja de un lado al otro de la pantalla */
+.hoja { position: absolute; left: 0; top: var(--y0); will-change: transform; animation: hoja-x var(--d) linear var(--w) both; }
+@keyframes hoja-x { from { transform: translateX(var(--x0)); } to { transform: translateX(var(--x1)); } }
+
+/* 2) deriva suave hacia arriba o hacia abajo mientras avanza */
+.hoja-v { perspective: 700px; animation: hoja-y var(--d) ease-in-out var(--w) both; }
+@keyframes hoja-y { from { transform: translateY(0); } to { transform: translateY(var(--dy)); } }
+
+/* 3) vaivén y aleteo: se mece y se voltea como una hoja de verdad */
+.hoja svg {
+  display: block; overflow: visible; rotate: var(--r0); transform-origin: 50% 50%;
+  animation: hoja-aleteo var(--p) ease-in-out infinite;
+}
+@keyframes hoja-aleteo {
+  0%   { transform: translateY(calc(var(--sw) * -1)) rotate(calc(var(--g) * -1)) rotateY(0deg); }
+  50%  { transform: translateY(var(--sw)) rotate(var(--g)) rotateY(180deg); }
+  100% { transform: translateY(calc(var(--sw) * -1)) rotate(calc(var(--g) * -1)) rotateY(360deg); }
+}
+
+@media (max-width: 760px) { .hoja { scale: .72; } }
