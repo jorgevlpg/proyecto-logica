@@ -5,6 +5,7 @@ import { interpretar, type Entendido, type Para } from "../lib/api";
 import { lujo, suave } from "../lib/movimiento";
 import { Palabras } from "../lib/util";
 import { publicar } from "../lib/vivo";
+import Humo from "./Humo";
 
 const PLACEHOLDER = "playa, sexy, piña y atardecer…";
 const SUGERENCIAS = [
@@ -85,6 +86,7 @@ export default function Hero({ enviar, ocupado, valorRef, para, setPara }:
   return (
     <section className="hero" id="inicio">
       <Fondo />
+      <Humo />
       <div className="contenedor hero-contenido">
         <motion.span className="etiqueta" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: suave, delay: 0.3 }}>
           Una fragancia para cada recuerdo
