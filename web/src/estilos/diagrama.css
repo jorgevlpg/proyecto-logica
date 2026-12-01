@@ -49,13 +49,14 @@
 .dv-progreso { height: 2px; margin-top: 10px; background: var(--dv-linea); overflow: hidden; }
 .dv-progreso i { display: block; height: 100%; background: var(--dv-azul); transition: width .5s var(--lujo); }
 
-.dv-cuerpo { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 18px; }
+.dv-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 18px; }
 .dv-panel.grande .dv-cuerpo { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; }
 .dv-panel.grande .dv-pipe { grid-row: 1 / span 2; }
+.dv-sec { min-width: 0; }
 .dv-h { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--dv-tenue); }
 
 .dv-flujo { list-style: none; margin: 0; padding: 0; }
-.dv-nodo { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding-bottom: 10px; }
+.dv-nodo { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding-bottom: 10px; }
 .dv-riel { display: flex; flex-direction: column; align-items: center; align-self: stretch; }
 .dv-num {
   display: grid; place-items: center; flex: none; width: 30px; height: 22px; border: 1px solid var(--dv-linea); border-radius: 5px;
@@ -136,7 +137,7 @@
 .dv-mini { padding: 2px 8px; border: 1px solid var(--dv-linea); border-radius: 5px; background: var(--dv-bg2); font-family: var(--dv-mono); font-size: 11px; color: var(--dv-texto); }
 .dv-mini:hover { border-color: var(--dv-azul); color: var(--dv-blanco); }
 .dv-log {
-  height: 300px; margin-top: 10px; padding: 8px 10px; overflow: auto; border: 1px solid var(--dv-linea); border-radius: 8px;
+  height: 300px; min-width: 0; max-width: 100%; margin-top: 10px; padding: 8px 10px; overflow: auto; border: 1px solid var(--dv-linea); border-radius: 8px;
   background: #0f1317; font-family: var(--dv-mono); font-size: 11px; line-height: 1.6;
 }
 .dv-log-l { white-space: pre; color: var(--dv-texto); }
