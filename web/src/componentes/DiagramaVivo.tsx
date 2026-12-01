@@ -141,7 +141,7 @@ export default function DiagramaVivo() {
           : "Aún sin conceptos.";
       case "filtros":
         return rv
-          ? formato(rv.elegibles) + (total ? " de " + formato(total) : "") + " perfumes elegibles" + (v.para ? " · para " + v.para : "")
+          ? formato(rv.elegibles) + (total ? " de 136 213 " : "") + " perfumes elegibles" + (v.para ? " · para " + v.para : "")
           : "calculando…";
       case "embudo": {
         if (!rv) return "calculando…";
