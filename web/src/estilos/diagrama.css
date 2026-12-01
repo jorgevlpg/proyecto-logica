@@ -177,3 +177,14 @@
 .dv-det-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px; }
 .dv-det .dv-estadobar { margin-top: 0; }
 .dv-det .dv-regcab { margin-top: 12px; }
+
+/* ---------- Chips y títulos del flujo sencillo ---------- */
+.dv-fn.dv-fn-plano { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; letter-spacing: .01em; }
+.dv-texto { font-style: italic; color: var(--dv-texto); }
+.dv-caret { display: inline-block; width: 1px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--dv-azul); animation: dv-parpadeo 1s steps(1) infinite; }
+.dv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dv-chip { padding: 2px 10px; border: 1px solid var(--dv-linea); border-radius: 999px; background: var(--dv-bg); font-size: 12px; color: var(--dv-texto); }
+.dv-chip em { margin-left: 6px; font-style: normal; font-size: 10px; letter-spacing: .06em; color: var(--dv-tenue); }
+.dv-chip.neg { border-color: var(--dv-azul2); color: var(--dv-azul); }
+.dv-chip.no { border-style: dashed; color: var(--dv-tenue); }
+@media (prefers-reduced-motion: reduce) { .dv-caret { animation: none; } }
