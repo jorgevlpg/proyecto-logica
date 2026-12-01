@@ -159,3 +159,21 @@
   .dv-emb-barra, .dv-top-fila i, .dv-dato { animation: none; }
   .dv-num, .dv-tarjeta, .dv-progreso i, .dv-medidor-relleno, .dv-panel { transition: none; }
 }
+
+/* ---------- Lógica y conjuntos ---------- */
+.dv-cadena { margin-top: 6px; font-family: var(--dv-mono); font-size: 11px; line-height: 1.55; color: var(--dv-azul); overflow-wrap: anywhere; }
+.dv-tab { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 3px 14px; margin-top: 6px; font-family: var(--dv-mono); font-size: 11px; }
+.dv-tab span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dv-tenue); }
+.dv-tab b { font-weight: 500; color: var(--dv-blanco); text-align: right; }
+.dv-tab .dv-ok { color: var(--dv-azul); }
+.dv-tab .dv-no { color: var(--dv-tenue); }
+.dv-ganador { display: block; font-family: var(--dv-mono); font-size: 14px; font-weight: 600; color: var(--dv-blanco); }
+.dv-det { border: 1px solid var(--dv-linea); border-radius: 8px; background: var(--dv-bg2); }
+.dv-det > summary { padding: 9px 12px; cursor: pointer; list-style: none; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--dv-tenue); }
+.dv-det > summary::-webkit-details-marker { display: none; }
+.dv-det > summary::before { content: "▸"; display: inline-block; margin-right: 8px; color: var(--dv-azul); transition: transform .2s; }
+.dv-det[open] > summary::before { transform: rotate(90deg); }
+.dv-det[open] > summary { border-bottom: 1px solid var(--dv-linea); }
+.dv-det-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px; }
+.dv-det .dv-estadobar { margin-top: 0; }
+.dv-det .dv-regcab { margin-top: 12px; }
