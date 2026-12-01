@@ -192,7 +192,7 @@ export default function DiagramaVivo() {
             <div className="dv-cab">
               <div>
                 <div className="dv-titulo">Cómo piensa el motor</div>
-                <div className="dv-sub">Diagrama de flujo en vivo · {total ? formato(total) + " perfumes" : "base web"}</div>
+                <div className="dv-sub">Diagrama de flujo en vivo</div>
               </div>
               <span className="dv-botones">
                 <button className="dv-icono" aria-label={grande ? "Reducir el panel" : "Ampliar el panel"} onClick={() => setGrande((g) => !g)}>
